@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   Chrono V — 3-Page Hybrid Smartwatch Atelier Styles
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--fg);
+  background-color: var(--bg);
+  overflow-x: clip;
+  transition: background-color var(--dur-med) var(--ease-soft),
+              color var(--dur-med) var(--ease-soft);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 40px);
+}
+
+/* --------------------------------------------------------------------------
+   1. Split-Row Atelier Header (Utility Strip + Page Nav Row)
+   -------------------------------------------------------------------------- */
+.atelier-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  view-transition-name: chrono-header;
+  transition: background-color var(--dur-med) var(--ease-soft),
+              border-color var(--dur-med) var(--ease-soft);
+}
+
+.atelier-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  letter-spacing: -0.01em;
+  view-transition-name: chrono-brand;
+}
+
+.brand-dial-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brand-dial-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 2px;
+  height: 7px;
+  background-color: var(--accent);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.atelier-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.reserve-badge {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.swatch-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.swatch-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast) var(--ease-soft),
+              border-color var(--dur-fast) var(--ease-soft);
+}
+
+.swatch-btn span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: block;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.swatch-btn[data-set-theme="sandstone"] span { background: linear-gradient(135deg, #f7f5f0 45%, #9b5d3b 45%); }
+.swatch-btn[data-set-theme="sage"] span { background: linear-gradient(135deg, #f3f5f1 45%, #4b6450 45%); }
+.swatch-btn[data-set-theme="midnight"] span { background: linear-gradient(135deg, #14171a 45%, #d4ad73 45%); }
+
+.swatch-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+
+.atelier-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+}
+
+.nav-tab-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-tab-link {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg-soft);
+  transition: background-color var(--dur-fast) var(--ease-soft),
+              color var(--dur-fast) var(--ease-soft);
+}
+
+.nav-tab-link[aria-current="page"] {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-tab-link:not([aria-current="page"]):hover {
+    color: var(--fg);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur-fast) var(--ease-soft),
+              color var(--dur-fast) var(--ease-soft),
+              border-color var(--dur-fast) var(--ease-soft),
+              transform var(--dur-fast) var(--ease-soft),
+              box-shadow var(--dur-fast) var(--ease-soft);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  box-shadow: 0 10px 22px -12px var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-soft {
+  background-color: var(--surface);
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-soft:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+}
+
+.mobile-bar-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-chip-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Bottom-Docked Horological Drawer (Mobile) */
+.dock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(18, 18, 20, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-soft);
+}
+
+.dock-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dock-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 26px 26px 0 0;
+  padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lift);
+  transform: translateY(100%);
+  overscroll-behavior: contain;
+  transition: transform var(--dur-med) var(--ease-soft);
+}
+
+.dock-drawer.is-open {
+  transform: translateY(0);
+}
+
+.dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dock-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.dock-links {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.dock-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: var(--radius-inner);
+  background-color: var(--bg);
+  font-weight: 600;
+}
+
+.dock-links a[aria-current="page"] {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dock-themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.dock-theme-btn {
+  min-height: 44px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dock-theme-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Horological Iris Veil Fallback */
+.chrono-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-soft);
+}
+
+.chrono-veil.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.veil-bezel {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+.veil-text {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Page 01 (Overview) — Reversed Left-Watch / Right-Copy Hero & Radial Manifesto
+   -------------------------------------------------------------------------- */
+.hero-section {
+  padding-block: clamp(44px, 6vw, 84px) clamp(52px, 7vw, 96px);
+}
+
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(30px, 5vw, 64px);
+  align-items: center;
+}
+
+.watch-frame {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-outer);
+  padding: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.watch-photo-inner {
+  border-radius: calc(var(--radius-outer) - 12px);
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.watch-photo-inner img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.watch-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px 8px 4px;
+  font-size: 0.86rem;
+  color: var(--fg-soft);
+}
+
+.kicker-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.3vw, 3.55rem);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  margin: 0 0 18px;
+  max-width: 16ch;
+  text-wrap: balance;
+  view-transition-name: chrono-title;
+}
+
+.hero-h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.74;
+  color: var(--fg-soft);
+  max-width: 50ch;
+  margin: 0 0 26px;
+  text-wrap: pretty;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.hero-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.spec-num {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.spec-lbl {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+}
+
+.glide-in {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+              transform var(--dur-slow) var(--ease-soft);
+}
+
+body.is-ready .glide-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.is-ready .glide-in:nth-child(2) { transition-delay: 70ms; }
+body.is-ready .glide-in:nth-child(3) { transition-delay: 140ms; }
+body.is-ready .glide-in:nth-child(4) { transition-delay: 210ms; }
+
+/* Scroll-Driven Radial-Sweep Dial & Clip-Reveal Manifesto */
+.radial-manifesto {
+  padding-block: clamp(60px, 8vw, 112px);
+  background-color: var(--bg-subtle);
+  border-block: 1px solid var(--border);
+}
+
+.radial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.dial-sweep-card {
+  position: sticky;
+  top: 130px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 22px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.dial-ring-svg {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 12px;
+  transform: rotate(-90deg);
+}
+
+.dial-ring-bg {
+  fill: none;
+  stroke: var(--bg-subtle);
+  stroke-width: 7;
+}
+
+.dial-ring-fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 289;
+  transition: stroke-dashoffset 140ms linear;
+}
+
+.dial-pct {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial-caption {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  margin-top: 4px;
+}
+
+.radial-clauses {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px);
+}
+
+.radial-clause {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.42rem, 2.55vw, 2.15rem);
+  line-height: 1.44;
+  margin: 0;
+  color: var(--fg);
+  opacity: var(--cl-op, 0.24);
+  transform: translateY(var(--cl-y, 10px));
+  transition: opacity 220ms var(--ease-soft), transform 260ms var(--ease-soft);
+  text-wrap: pretty;
+}
+
+.clip-highlight {
+  display: inline;
+  background-image: linear-gradient(120deg, var(--accent-soft) 0%, var(--accent-soft) 100%);
+  background-repeat: no-repeat;
+  background-size: var(--clip-fill, 0%) 100%;
+  border-radius: 6px;
+  padding: 0 5px;
+  transition: background-size 260ms var(--ease-soft);
+}
+
+/* Chapter Links Grid */
+.next-chapters {
+  padding-block: clamp(60px, 8vw, 104px);
+}
+
+.chapter-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.chapter-tile {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-outer);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--dur-med) var(--ease-soft),
+              box-shadow var(--dur-fast) var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.chapter-tile-img {
+  border-radius: calc(var(--radius-outer) - 12px);
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.chapter-tile-img img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.chapter-tile-body {
+  padding: 4px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.section-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--fg-soft);
+  font-size: 0.96rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Page 02 (Caliber & Dial) — Macro Parallax + Pill Tabs + Dial Simulator
+   -------------------------------------------------------------------------- */
+.sub-hero {
+  padding-block: clamp(42px, 6vw, 72px) clamp(26px, 4vw, 40px);
+}
+
+.crown-plate {
+  border-radius: var(--radius-outer);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: clamp(44px, 6vw, 76px);
+  background-color: var(--bg-subtle);
+}
+
+.crown-plate-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transform: scale(var(--crown-sc, 1.045)) translateY(var(--crown-y, 0px));
+  transition: transform 240ms var(--ease-soft);
+  will-change: transform;
+}
+
+.crown-plate-cap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 22px;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--fg-soft);
+}
+
+/* Segmented Pill Filter */
+.pill-tabs-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 20px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 26px;
+}
+
+.pill-tab-slider {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: 44px;
+  border-radius: 14px;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform 300ms var(--ease-soft), width 300ms var(--ease-soft);
+  z-index: 0;
+}
+
+.pill-tab-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--fg-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--dur-fast) var(--ease-soft);
+}
+
+.pill-tab-btn[aria-selected="true"] {
+  color: var(--accent);
+}
+
+.caliber-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: clamp(56px, 7vw, 96px);
+  transition: opacity 190ms var(--ease-soft), transform 190ms var(--ease-soft);
+}
+
+.caliber-grid.is-fading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.caliber-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.caliber-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  width: fit-content;
+}
+
+.caliber-title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.caliber-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Watch Dial & Autonomy Simulator */
+.dial-sim-band {
+  padding-block: clamp(56px, 7vw, 96px);
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+}
+
+.dial-sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(22px, 4vw, 44px);
+  margin-top: 28px;
+  align-items: start;
+}
+
+.card-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-outer);
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: var(--shadow-soft);
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.mode-btn {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur-fast) var(--ease-soft),
+              border-color var(--dur-fast) var(--ease-soft),
+              color var(--dur-fast) var(--ease-soft);
+}
+
+.mode-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.range-slider {
+  width: 100%;
+  height: 36px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.watch-face-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.svg-watch-dial {
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+}
+
+.sim-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-kpi {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  padding: 14px;
+}
+
+.sim-kpi-lbl {
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.sim-kpi-val {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Page 03 (Bespoke Order) — Case & Strap Configurator + Reservation Form
+   -------------------------------------------------------------------------- */
+.order-section {
+  padding-bottom: clamp(64px, 8vw, 108px);
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4.5vw, 48px);
+  align-items: start;
+}
+
+.travel-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-outer);
+  padding: 14px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+
+.travel-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius-outer) - 10px);
+}
+
+.travel-cap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 8px 4px;
+  font-size: 0.88rem;
+  color: var(--fg-soft);
+}
+
+.opt-group {
+  margin-bottom: 20px;
+}
+
+.opt-lbl {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+.opt-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opt-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.opt-btn {
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-fast) var(--ease-soft),
+              background-color var(--dur-fast) var(--ease-soft),
+              color var(--dur-fast) var(--ease-soft);
+}
+
+.opt-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.addon-list {
+  display: grid;
+  gap: 10px;
+}
+
+.addon-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  cursor: pointer;
+}
+
+.addon-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.addon-left input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.order-summary-box {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--fg-soft);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--fg);
+}
+
+.form-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: 0.94rem;
+}
+
+.field-textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.order-msg {
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+}
+
+.order-msg.is-visible {
+  display: block;
+}
+
+.order-msg.is-error {
+  background-color: rgba(178, 76, 62, 0.12);
+  color: var(--danger);
+}
+
+.order-msg.is-ok {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.atelier-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 34px;
+  background-color: var(--bg-subtle);
+}
+
+.footer-flex {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+@media (max-width: 980px) {
+  .atelier-meta-right,
+  .atelier-nav-row {
+    display: none;
+  }
+  .mobile-bar-actions {
+    display: inline-flex;
+  }
+  .atelier-top-row {
+    border-bottom: 0;
+  }
+  .hero-split,
+  .radial-layout,
+  .chapter-cards,
+  .dial-sim-grid,
+  .order-grid {
+    grid-template-columns: 1fr;
+  }
+  .dial-sweep-card {
+    position: static;
+  }
+  .caliber-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-specs,
+  .caliber-grid,
+  .mode-grid,
+  .sim-kpi-row,
+  .opt-row {
+    grid-template-columns: 1fr;
+  }
+  .cta-row .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .glide-in,
+  .radial-clause {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .clip-highlight {
+    background-size: 100% 100% !important;
+  }
+  .crown-plate-img {
+    transform: none !important;
+  }
+}
